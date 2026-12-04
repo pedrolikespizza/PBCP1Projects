@@ -27,10 +27,10 @@ have a enterance and exit
 
 
 
-x
-x
-x
-x
-x
-x
+x x x x x x          
+x         x
+x         x
+x         x
+0         x
+x x x x x x
 '''
