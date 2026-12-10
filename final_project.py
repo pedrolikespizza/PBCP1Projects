@@ -25,7 +25,10 @@ def basement_bathroom (health, visited_rooms):
 
         if user_choice == "health_potion":
             print("you drank the health potion and got more health(20%)")
-            health = health * 1.25
-            if health > "max_health":
-                health = "max_health"
-            print(f"your new health is {health}.")
+            health = health * 1.20
+            break
+        elif user_choice == "mysterious_bucket":
+            confirm = input("are you sure you want to drink this")
+            if confirm == "no":
+                print("ok")
+                
