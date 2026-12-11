@@ -177,3 +177,20 @@ current_room = input("what do you want to do")
 def attic_final (inventory, bonus_dmg, dog_ally, health, shields, dmg, defeated_enemies):
     if attic_final not in visited_rooms:
         print("you haven't checked the attic yet")
+    while True:
+        print("do you want to tame the dog and get an ally during the final boss fight (dog toy required), or do you want to kill the dog for a fighting buff")
+        user_choice = input("what do you want to do")
+        if user_choice == "tame dog":
+            print("you tamed the dog. he will attack every other time you attack. (he also does 20% dmg)")
+        elif user_choice == "kill the dog":
+            confirm = input("are you sure you want to kill the dog")
+            if confirm == "no":
+                print("ok, choose between taming the dog or killing it")
+                user_choice = input("what do you want to do")
+            elif confirm == "yes":
+                print("you killed the dog and got a 5% dmg buff")
+                bonus_dmg = bonus_dmg + 0.05
+                print("the kidnapper shows up with your friend!!!")
+                weapon_choice = input("what weapon do you want to choose to slime him out(fists, knife, baseball bat, excalibur)")
+
+def combat_1 ()
