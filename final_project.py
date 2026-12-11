@@ -80,6 +80,7 @@ def kitchen_1 (inventory, health, shields, dmg, dog_ally, defeated_enemies, visi
     if user_choice == "knife":
         if "baseball bat " in inventory:
             inventory.remove("baseball bat")
+            print("you swapped your baseball bat for the knife")
             inventory.append("knife")
     elif user_choice == "apple":
         health = health *1.15
@@ -95,11 +96,80 @@ def kitchen_1 (inventory, health, shields, dmg, dog_ally, defeated_enemies, visi
 def garage_1 (inventory, visited_rooms):
     if garage_1 not in visited_rooms:
         print("you haven't checked the garage yet.")
-    while True:
-        print("choose between excalibur and dog toy")
         user_choice = input("what do you want to do")
         if user_choice == "excalibur":
-            print("you just got excalibur(best sword in the game btw)")
-            break
-    elif user_choice == "dog toy":
-    print("you got the dog toy. you can tame the scary guard dog with this")
+            if "baseball bat " in inventory:
+                inventory.remove("baseball bat")
+                print("your baseball bat got swapped out for excalibur")
+            elif "knife" in inventory:
+                inventory.remove("knife")
+                print("your knife got swapped out for excalibur")
+            else:
+                print("you just got the excalibur(best weapon in the game btw)")
+            inventory.append("excalibur")
+        elif user_choice == "dog toy":
+            inventory.append("dog toy")
+            print("you got the dog toy.(you can use this to tame a dog)")
+
+        visited_rooms.append("garage_1")
+
+        print("where do you want to go next(kitchen or secondary bathroom)")
+        current_room = input("what do you want to do")
+
+    return inventory, visited_rooms, current_room
+
+def fridge_1 (health, shields, visited_rooms):
+    if fridge_1 not in visited_rooms:
+        print("you haven't checked the fridge yet")
+    while True:
+        print("choose between bottles of blue juice and expired milk")
+        user_choice = input("what do you want to do")
+
+        if user_choice == "blue juice":
+            confirm = input("are you sure you want to drink this")
+            if confirm == "no":
+                print("ok choose between bottles of blue juice and expired milk")
+            elif confirm == "yes":
+                print("you drank the bottles of blue juice and got more shields(25% each)")
+                shields = shields * 1.50
+                break
+            elif user_choice == "expired milk":
+                confirm = input("are you sure you want to drink this")
+                if confirm == "no":
+                    print("ok choose between bottles of blue juice and expired milk")
+                elif confirm == "yes":
+                    print("you drank the expired milk and got food posioning. now your health is {health}")
+                break
+            else :
+                print("not one of the options, type yes or no")
+        else:
+            print("not one of the options, type blue juice or expired milk")
+
+        visited_rooms.append("fridge_1")
+
+        current_room = input("where do you want to go next(kitchen or secondary bedroom)")
+
+    return health, shields, visited_rooms, current_room
+
+def secondary_bedroom (inventory, bonus_dmg, visited_rooms):
+    if secondary_bedroom not in visited_rooms:
+        print("you haven't checked the secondary bedroom yet")
+    while True:
+        print("choose between the window(escapse route) and the tape")
+        user_choice = input("what do you want to do (you could just escaspe the kidnapper house right now... and leave your friend behind to die)")
+        if user_choice == "window":
+            print("wow. you just escaped the kidnapper hosue, your free. but you will never see your friend again...")
+            visited_rooms.append("secondary_bedroom")
+            current_room = "escape_hosue_ending"
+            return inventory, bonus_dmg, visited_rooms
+        elif user_choice == "tape":
+            if "baseball bat" in inventory:
+                bonus_dmg = bonus_dmg + 0.05
+                print("you picked up the tape, sealed the window, and  wrapped it round your baseball bat for better grip. dmg buff by 5%.")
+            else:
+                print("you picked up the tape, sealed the window, but you have no baseball bat to get a dmg buff")
+        visited_rooms.append
+
+        ("secondary_bedroom")
+        print("where do you want to go next(secondary bathroom or attic)")
+current_room = input("what do you want to do")
