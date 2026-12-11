@@ -30,5 +30,34 @@ def basement_bathroom (health, visited_rooms):
         elif user_choice == "mysterious_bucket":
             confirm = input("are you sure you want to drink this")
             if confirm == "no":
-                print("ok")
-                
+                print("ok, choose between health potion and mysterious bucket again")
+            elif confirm == "yes":
+                print("you drank the mysterious bucket with liquid. now your health is {health}")
+            break
+        else :
+            print("not one of the options, type yes or no")
+    else :
+        print("not one of the options, please type in health potion or mysterious bucket with liquid")
+    visited_rooms.append("basement_bathroom")
+
+    current_room = input("where do you want to go next(basement bedroom or basement vent)")
+    return health, visited_rooms, current_room
+
+def basement_bedroom (inventory, visited_rooms):
+    has_key = "key" in inventory
+    if basement_bedroom not in visited_rooms:
+        print("you haven't checked the basement bedroom yet")
+    while True:
+        print("choose between the baseball bat, and the key")
+        user_choice = input ("what do you want to do")
+
+        if user_choice == "baseball bat":
+            print("you choose the baseball bat (it does 35 dmg)")
+            if "baseball bat" not in inventory:
+                inventory.append("baseball bat")
+        elif user_choice == "key":
+            if "key" not in inventory:
+                inventory.append("key")
+        visited_rooms.append("basement_bedroom")
+    print("where do you want to go next(basement bathroom or basement vent)")
+    current_room = input("")
