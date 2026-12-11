@@ -23,11 +23,11 @@ def basement_bathroom (health, visited_rooms):
         print("choose between the mysterious bucket with liquid, or get the health potion.")
         user_choice = input ("what do you want to do")
 
-        if user_choice == "health_potion":
+        if user_choice == "health potion":
             print("you drank the health potion and got more health(20%)")
             health = health * 1.20
             break
-        elif user_choice == "mysterious_bucket":
+        elif user_choice == "mysterious bucket":
             confirm = input("are you sure you want to drink this")
             if confirm == "no":
                 print("ok, choose between health potion and mysterious bucket again")
@@ -59,5 +59,47 @@ def basement_bedroom (inventory, visited_rooms):
             if "key" not in inventory:
                 inventory.append("key")
         visited_rooms.append("basement_bedroom")
-    print("where do you want to go next(basement bathroom or basement vent)")
-    current_room = input("")
+    current_room = input(("where do you want to go next (basement bathroom or basement vent"))
+    return inventory, visited_rooms, current_room
+def basement_vent(current_room):
+    print("choose to turn left, or right")
+    user_choice = input("what do you want to do")
+    if user_choice == "left":
+        current_room = "kitchen"
+    elif user_choice == "right":
+        current_room = "garage"
+    return current_room
+
+def kitchen_1 (inventory, health, shields, dmg, dog_ally, defeated_enemies, visited_rooms, combat_1):
+    combat_1("guard", 40, 10, health, shields, dmg, dog_ally)
+    if "kitchen" not in visited_rooms:
+        print("you haven't checked the kitchen yet")
+    while True:
+        print("choose between the apple and the knife")
+        user_choice = input("what do you want to do")
+    if user_choice == "knife":
+        if "baseball bat " in inventory:
+            inventory.remove("baseball bat")
+            inventory.append("knife")
+    elif user_choice == "apple":
+        health = health *1.15
+
+    visited_rooms.append("kitchen_1")
+
+    print("where do you want to go next(fridge, garage, or secondary bathroom)")
+    current_room = input("what do you want to do")
+
+
+    return inventory, health
+
+def garage_1 (inventory, visited_rooms):
+    if garage_1 not in visited_rooms:
+        print("you haven't checked the garage yet.")
+    while True:
+        print("choose between excalibur and dog toy")
+        user_choice = input("what do you want to do")
+        if user_choice == "excalibur":
+            print("you just got excalibur(best sword in the game btw)")
+            break
+    elif user_choice == "dog toy":
+    print("you got the dog toy. you can tame the scary guard dog with this")
