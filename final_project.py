@@ -173,3 +173,7 @@ def secondary_bedroom (inventory, bonus_dmg, visited_rooms):
         ("secondary_bedroom")
         print("where do you want to go next(secondary bathroom or attic)")
 current_room = input("what do you want to do")
+
+def attic_final (inventory, bonus_dmg, dog_ally, health, shields, dmg, defeated_enemies):
+    if attic_final not in visited_rooms:
+        print("you haven't checked the attic yet")
