@@ -341,6 +341,6 @@ while game_running:
         replay = input("you defeated the kidnapper and saved your friend good job. do you want to play again (yes or no)?")
         if replay == "yes":
             reset_game()
-    else:
-        game_running = False
-        break
+        else:
+            game_running = False
+            break
