@@ -1,4 +1,3 @@
-
 # pb period 1 testing phase
 
 import random
@@ -14,46 +13,12 @@ dog_ally = False
 current_room = "basement_bedroom"
 game_running = True
 
-def basement_bedroom():
-    global current_room
-    print("you are in the basement bedroom")
-    choice_1 = input("what do you want to do(go to basement bathroom or basement vent)")
-
-    if choice_1 == "go to bathroom":
-        current_room = "basement_bathroom"
-    elif choice_1 == "go to vent":
-        current_room = "basement_vent"
-    else:
-        print("not vaild input. input go to bathroom or go to vent")
-def basement_bathroom():
-    global current_room
-    print("you are in the basement bathroom")
-    choice_2 = input("what do you want to ")
-def basement_vent():
-    print("you are in the basement vent")
-
-def kitchen_1():
-    print("you are in the kitchen")
-
-def garage_1():
-    print("you are in the garage")
-
-def fridge_1():
-    print("you are at the fridge")
-
-def secondary_bedroom():
-    print("you are in the secondary bedroom")
-
 def secondary_bathroom():
     print("you are in the secondary bathroom")
 
-def attic_final():
-    print("you are in the attic")
-
-
-
+   
 def basement_bathroom (health, visited_rooms):
-    if basement_bathroom not in visited_rooms:
+    if "basement_bathroom" not in visited_rooms:
         print("you haven't checked the basement bathroom yet")
     while True:
         print("choose between the mysterious bucket with liquid, or get the health potion.")
@@ -68,7 +33,7 @@ def basement_bathroom (health, visited_rooms):
             if confirm == "no":
                 print("ok, choose between health potion and mysterious bucket again")
             elif confirm == "yes":
-                print("you drank the mysterious bucket with liquid. now your health is {health}")
+                print(f"you drank the mysterious bucket with liquid. now your health is {health}")
             break
         else :
             print("not one of the options, type yes or no")
@@ -310,23 +275,23 @@ def reset_game():
 
 while game_running:
     if current_room == "basement_bathroom":
-        basement_bathroom()
+        health, visited_rooms, current_room = basement_bathroom(health, visited_rooms)
     elif current_room == "basement_bedroom":
-        basement_bedroom()
+        inventory, visited_rooms, current_room = basement_bedroom(inventory, visited_rooms)
     elif current_room == "basement_vent":
-        basement_vent()
+        current_room = basement_vent(current_room)
     elif current_room == "kitchen_1":
-        kitchen_1()
+        inventory, health, current_room = kitchen_1(inventory, health, shields, dmg, dog_ally, defeated_enemies, visited_rooms, combat_1)
     elif current_room == "garage_1":
-        garage_1
+        inventory, visited_rooms, current_room = garage_1(inventory, visited_rooms)
     elif current_room == "fridge_1":
-        fridge_1
+       health, shields, visited_rooms, current_room = fridge_1(health, shields, visited_rooms)
     elif current_room == "secondary_bedroom":
-        secondary_bedroom
+        inventory, bonus_dmg, visited_rooms, current_room = secondary_bedroom(inventory, bonus_dmg, visited_rooms)
     elif current_room == "secondary_bathroom":
-        secondary_bathroom
+        secondary_bathroom()
     elif current_room == "attic_final":
-        attic_final
+        health, current_room = attic_final(inventory, bonus_dmg, dog_ally, health, shields, dmg, defeated_enemies)
 
     if health <= 0:
         replay = input("your journey has come to an end... do you want to try and save your friend agian (yes or no)?")
