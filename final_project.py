@@ -19,7 +19,7 @@ def secondary_bathroom():
    
 def basement_bathroom (health, visited_rooms):
     if "basement_bathroom" not in visited_rooms:
-        print("you haven't checked the basement bathroom yet")
+        print()
     while True:
         print("choose between the mysterious bucket with liquid, or get the health potion.")
         user_choice = input ("what do you want to do:")
@@ -46,7 +46,7 @@ def basement_bathroom (health, visited_rooms):
 
 def basement_bedroom (inventory, visited_rooms):
     has_key = "key" in inventory
-    if basement_bedroom not in visited_rooms:
+    if "basement_bedroom" not in visited_rooms:
         print("you haven't checked the basement bedroom yet")
     while True:
         print("choose between the baseball bat, and the key")
@@ -56,47 +56,63 @@ def basement_bedroom (inventory, visited_rooms):
             print("you choose the baseball bat (it does 35 dmg)")
             if "baseball bat" not in inventory:
                 inventory.append("baseball bat")
+            break
         elif user_choice == "key":
             if "key" not in inventory:
                 inventory.append("key")
-        visited_rooms.append("basement_bedroom")
-    current_room = input(("where do you want to go next (basement bathroom or basement vent"))
+            break
+        else:
+            print("not a vaild option, type in baseball bat or key")
+    visited_rooms.append("basement_bedroom")
+    current_room = input("where do you want to go next (basement_bathroom or basement_vent):")
     return inventory, visited_rooms, current_room
+
+
 def basement_vent(current_room):
     print("choose to turn left, or right")
     user_choice = input("what do you want to do:")
     if user_choice == "left":
-        current_room = "kitchen"
+        current_room = "kitchen_1"
     elif user_choice == "right":
-        current_room = "garage"
+        current_room = "garage_1"
     return current_room
 
 def kitchen_1 (inventory, health, shields, dmg, dog_ally, defeated_enemies, visited_rooms, combat_1):
     combat_1("guard", 40, 10, health, shields, dmg, dog_ally)
     if "kitchen" not in visited_rooms:
         print("you haven't checked the kitchen yet")
-    while True:
-        print("choose between the apple and the knife")
-        user_choice = input("what do you want to do:")
-    if user_choice == "knife":
-        if "baseball bat " in inventory:
-            inventory.remove("baseball bat")
-            print("you swapped your baseball bat for the knife")
-            inventory.append("knife")
-    elif user_choice == "apple":
-        health = health *1.15
-
+        while True:
+            print("choose between the apple and the knife")
+            user_choice = input("what do you want to do:")
+            if user_choice == "knife":
+                if "baseball bat" in inventory:
+                    inventory.remove("baseball bat")
+                    print("you swapped your baseball bat for the knife")
+                inventory.append("knife")
+                break
+            elif user_choice == "apple":
+                health = health *1.15
+                break
+    else:
+        print("not a valid option. enter apple or knife")
     visited_rooms.append("kitchen_1")
 
     print("where do you want to go next(fridge, garage, or secondary bathroom)")
-    current_room = input("what do you want to do:")
-
-
+    next_room = input("what do you want to do:")
+    if next_room == "fridge":
+        current_room = "fridge_1"
+    elif next_room == "garage":
+        current_room == "garage_1"
+    elif next_room == "secondary bathroom":
+        current_room = "secondary_bathroom"
+    return inventory, health, current_room
+    
     return inventory, health
 
 def garage_1 (inventory, visited_rooms):
-    if garage_1 not in visited_rooms:
+    if "garage_1" not in visited_rooms:
         print("you haven't checked the garage yet.")
+        print("choose between excalibur and the dog toy")
         user_choice = input("what do you want to do")
         if user_choice == "excalibur":
             if "baseball bat " in inventory:
@@ -120,7 +136,7 @@ def garage_1 (inventory, visited_rooms):
     return inventory, visited_rooms, current_room
 
 def fridge_1 (health, shields, visited_rooms):
-    if fridge_1 not in visited_rooms:
+    if "fridge_1" not in visited_rooms:
         print("you haven't checked the fridge yet")
     while True:
         print("choose between bottles of blue juice and expired milk")
@@ -139,7 +155,7 @@ def fridge_1 (health, shields, visited_rooms):
                 if confirm == "no":
                     print("ok choose between bottles of blue juice and expired milk")
                 elif confirm == "yes":
-                    print("you drank the expired milk and got food posioning. now your health is {health}")
+                    print(f"you drank the expired milk and got food posioning. now your health is {health}")
                 break
             else :
                 print("not one of the options, type yes or no")
@@ -148,12 +164,12 @@ def fridge_1 (health, shields, visited_rooms):
 
         visited_rooms.append("fridge_1")
 
-        current_room = input("where do you want to go next(kitchen or secondary bedroom):")
+        current_room = input("where do you want to go next(kitchen_1 or secondary_bedroom):")
 
     return health, shields, visited_rooms, current_room
 
 def secondary_bedroom (inventory, bonus_dmg, visited_rooms):
-    if secondary_bedroom not in visited_rooms:
+    if "secondary_bedroom" not in visited_rooms:
         print("you haven't checked the secondary bedroom yet")
     while True:
         print("choose between the window(escapse route) and the tape")
@@ -161,37 +177,52 @@ def secondary_bedroom (inventory, bonus_dmg, visited_rooms):
         if user_choice == "window":
             print("wow. you just escaped the kidnapper hosue, your free. but you will never see your friend again...")
             visited_rooms.append("secondary_bedroom")
-            current_room = "escape_hosue_ending"
-            return inventory, bonus_dmg, visited_rooms
+            current_room = "escaped_ending"
+            return inventory, bonus_dmg, visited_rooms, current_room
         elif user_choice == "tape":
             if "baseball bat" in inventory:
                 bonus_dmg = bonus_dmg + 0.05
                 print("you picked up the tape, sealed the window, and  wrapped it round your baseball bat for better grip. dmg buff by 5%.")
             else:
                 print("you picked up the tape, sealed the window, but you have no baseball bat to get a dmg buff")
-        visited_rooms.append
+                break
+        else:
+            print("not a valid option enter window or tape")
 
-        ("secondary_bedroom")
+        visited_rooms.append("secondary_bedroom")
         print("where do you want to go next(secondary bathroom or attic)")
-current_room = input("what do you want to do:")
+        next_room = input("what do you want to do:")
+        if next_room == "attic":
+            current_room = "attic_final"
+        elif next_room == "secondary bathroom":
+             current_room = "secondary_bathroom"
+        return inventory, bonus_dmg, visited_rooms, current_room
 
 def attic_final (inventory, bonus_dmg, dog_ally, health, shields, dmg, defeated_enemies):
-    if attic_final not in visited_rooms:
+    if "attic_final" not in visited_rooms:
         print("you haven't checked the attic yet")
     while True:
         print("do you want to tame the dog and get an ally during the final boss fight (dog toy required), or do you want to kill the dog for a fighting buff")
         user_choice = input("what do you want to do:")
         if user_choice == "tame dog":
             print("you tamed the dog. he will attack every other time you attack. (he also does 20% dmg)")
+            break
         elif user_choice == "kill the dog":
             confirm = input("are you sure you want to kill the dog:")
             if confirm == "no":
                 print("ok, choose between taming the dog or killing it")
-                user_choice = input("what do you want to do:")
             elif confirm == "yes":
                 print("you killed the dog and got a 5% dmg buff")
                 bonus_dmg = bonus_dmg + 0.05
+                break
+            else:
+                print("not a valid option enter tame dog or kill the dog")
+
                 print("the kidnapper shows up with your friend!!!")
+                health, shields, defeated_enemies = combat_1("kidnapper",150,15, health, shields, dmg, dog_ally, defeated_enemies, inventory, bonus_dmg)
+                if health > 0:
+                    current_room = "win_ending"
+                return health, current_room
 
 def combat_1 (enemy_name, enemy_health, enemy_damage, health, shields, damage, dog_ally, defeated_enemies = None, inventory = None, bonus_dmg = 0):
     if defeated_enemies is None:
@@ -199,28 +230,16 @@ def combat_1 (enemy_name, enemy_health, enemy_damage, health, shields, damage, d
     if inventory is None:
         inventory = []
 
-def reset_game():
-    global defeated_enemies, inventory, health, shields, game_running, current_room, enemy_health, enemy_damage
-    defeated_enemies = []
-    inventory = []
-    health = 70
-    shields = 50
-    game_running = True
-    current_room = "basement_bathroom"
-
-
     if enemy_name in defeated_enemies:
         print("you killed the enemy")
         return health, shields, defeated_enemies
 
-
     attack_counting = 0
-
     while enemy_health > 0 and health > 0:
-        user_choice = ("do you want to attack or defend")
+        user_choice = input("do you want to attack or defend")
         if user_choice == "attack":
             attack_counting += 1
-            weapon_choice = ("what weapon do you want to use(fists, knife, baseball bat, excalibur)")
+            weapon_choice = input("what weapon do you want to use(fists, knife, baseball bat, excalibur)")
             if weapon_choice == "excalibur" and "excalibur" in inventory:
                 dmg = 45
                 print("you attacked the kidnapper with excalibur ")
@@ -235,12 +254,11 @@ def reset_game():
                 print("you attacked the kidnapper with your... hands?")
 
             total_dmg = dmg + bonus_dmg 
-            enemy_name -= total_dmg
+            enemy_health -= total_dmg
             print(f"you attacked for {total_dmg} damage")
 
-            return health, shields, defeated_enemies
 
-            if dog_ally and attack_counting % 2 == 0:
+        if dog_ally and attack_counting % 2 == 0:
                 enemy_health -= 20
                 print("the dog bites the kidnapper(20 dmg dealt)")
 
@@ -248,10 +266,10 @@ def reset_game():
             print("you shield yourself from the kidnappers hit")
         else:
             print("not a vaild option. type attack, or defend")
-
+            continue
 
         if enemy_health <= 0:
-            print(f"you defeated the{enemy_name}")
+            print(f"you defeated the {enemy_name}")
             defeated_enemies.append(enemy_name)
             break
 
@@ -264,14 +282,25 @@ def reset_game():
             if shields < 0:
                 health += shields
                 shields = 0
-            else:
+        else:
                 health -= incoming_damage
-            if health <= 0:
+        if health <= 0:
                 print("you lost all of your health... and died")
                 break
 
-            return health, shields, defeated_enemies
+        return health, shields, defeated_enemies
 
+def reset_game():
+    global defeated_enemies, inventory, vistied_rooms, health, shields, bonus_dmg, dog_ally, game_running, current_room
+    defeated_enemies = []
+    inventory = []
+    visited_rooms = []
+    health = 70
+    shields = 50
+    bonus_dmg = 0
+    dog_ally = False
+    game_running = True
+    current_room = "basement_bathroom"
 
 while game_running:
     if current_room == "basement_bathroom":
