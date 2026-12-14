@@ -21,6 +21,7 @@ def basement_bathroom (health, visited_rooms):
     if "basement_bathroom" not in visited_rooms:
         print()
     while True:
+        print("you are in the basement bathroom")
         print("choose between the mysterious bucket with liquid, or get the health potion.")
         user_choice = input ("what do you want to do:")
 
@@ -78,7 +79,7 @@ def basement_vent(current_room):
     return current_room
 
 def kitchen_1 (inventory, health, shields, dmg, dog_ally, defeated_enemies, visited_rooms, combat_1):
-    combat_1("guard", 40, 10, health, shields, dmg, dog_ally)
+    health, shields, defeated_enemies = combat_1("guard", 40, 10, health, shields, dmg, dog_ally, defeated_enemies, inventory, )
     if "kitchen" not in visited_rooms:
         print("you haven't checked the kitchen yet")
         while True:
@@ -109,13 +110,15 @@ def kitchen_1 (inventory, health, shields, dmg, dog_ally, defeated_enemies, visi
     
     return inventory, health
 
-def garage_1 (inventory, visited_rooms):
+def garage_1(inventory, visited_rooms):
     if "garage_1" not in visited_rooms:
         print("you haven't checked the garage yet.")
+
+    while True:
         print("choose between excalibur and the dog toy")
         user_choice = input("what do you want to do")
         if user_choice == "excalibur":
-            if "baseball bat " in inventory:
+            if "baseball bat" in inventory:
                 inventory.remove("baseball bat")
                 print("your baseball bat got swapped out for excalibur")
             elif "knife" in inventory:
@@ -124,14 +127,17 @@ def garage_1 (inventory, visited_rooms):
             else:
                 print("you just got the excalibur(best weapon in the game btw)")
             inventory.append("excalibur")
+            break
         elif user_choice == "dog toy":
             inventory.append("dog toy")
             print("you got the dog toy.(you can use this to tame a dog)")
+            break
+        else:
+            print("not a valid option, enter excalibur or dog toy")
 
-        visited_rooms.append("garage_1")
-
-        print("where do you want to go next(kitchen_1 or secondary_bathroom)")
-        current_room = input("what do you want to do:")
+    visited_rooms.append("garage_1")
+    print("where do you want to go next(kitchen_1 or secondary_bathroom)")
+    current_room = input("what do you want to do:")
 
     return inventory, visited_rooms, current_room
 
@@ -291,7 +297,7 @@ def combat_1 (enemy_name, enemy_health, enemy_damage, health, shields, damage, d
         return health, shields, defeated_enemies
 
 def reset_game():
-    global defeated_enemies, inventory, vistied_rooms, health, shields, bonus_dmg, dog_ally, game_running, current_room
+    global defeated_enemies, inventory, visited_rooms, health, shields, bonus_dmg, dog_ally, game_running, current_room
     defeated_enemies = []
     inventory = []
     visited_rooms = []
