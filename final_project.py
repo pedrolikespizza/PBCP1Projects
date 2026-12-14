@@ -41,7 +41,7 @@ def basement_bathroom (health, visited_rooms):
         print("not one of the options, please type in health potion or mysterious bucket with liquid")
     visited_rooms.append("basement_bathroom")
 
-    current_room = input("where do you want to go next(basement bedroom or basement vent):")
+    current_room = input("where do you want to go next(basement_bedroom or basement_vent):")
     return health, visited_rooms, current_room
 
 def basement_bedroom (inventory, visited_rooms):
@@ -97,7 +97,7 @@ def kitchen_1 (inventory, health, shields, dmg, dog_ally, defeated_enemies, visi
         print("not a valid option. enter apple or knife")
     visited_rooms.append("kitchen_1")
 
-    print("where do you want to go next(fridge, garage, or secondary bathroom)")
+    print("where do you want to go next(fridge_1, garage_1, or secondary_bathroom)")
     next_room = input("what do you want to do:")
     if next_room == "fridge":
         current_room = "fridge_1"
@@ -130,7 +130,7 @@ def garage_1 (inventory, visited_rooms):
 
         visited_rooms.append("garage_1")
 
-        print("where do you want to go next(kitchen or secondary bathroom)")
+        print("where do you want to go next(kitchen_1 or secondary_bathroom)")
         current_room = input("what do you want to do:")
 
     return inventory, visited_rooms, current_room
@@ -190,7 +190,7 @@ def secondary_bedroom (inventory, bonus_dmg, visited_rooms):
             print("not a valid option enter window or tape")
 
         visited_rooms.append("secondary_bedroom")
-        print("where do you want to go next(secondary bathroom or attic)")
+        print("where do you want to go next(secondary_bathroom or attic_final)")
         next_room = input("what do you want to do:")
         if next_room == "attic":
             current_room = "attic_final"
@@ -321,15 +321,16 @@ while game_running:
         secondary_bathroom()
     elif current_room == "attic_final":
         health, current_room = attic_final(inventory, bonus_dmg, dog_ally, health, shields, dmg, defeated_enemies)
-
-    if health <= 0:
-        replay = input("your journey has come to an end... do you want to try and save your friend agian (yes or no)?")
-
-        if replay == "yes":
-            reset_game()
     else:
-        game_running = False
-        break
+        print(f"unknown room{current_room}")
+        if health <= 0:
+            replay = input("your journey has come to an end... do you want to try and save your friend agian (yes or no)?")
+
+            if replay == "yes":
+                reset_game()
+        else:
+            game_running = False
+            break
 
     if current_room in ["escaped_ending" , "win_ending"]:
         replay = input("you defeated the kidnapper and saved your friend good job. do you want to play again (yes or no)?")
