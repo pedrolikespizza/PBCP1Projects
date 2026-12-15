@@ -16,9 +16,13 @@ game_running = True
 
 def secondary_bathroom(current_room):
     print("you are currently in the secondary bathroom")
-    print("where do you want to go next(secondary_bedroom or kitchen_1)")
-    current_room = input("what do you want to do")
-    return current_room
+    while True:
+        print("where do you want to go next(secondary_bedroom or kitchen_1)")
+        current_room = input("what do you want to do")
+        if current_room in ["secondary_bedroom", "kitchen_1"]:
+            return current_room
+        else:
+            print("not vaild room enter secondary_bedroom or kitchen_1")
 
 def basement_bathroom (health, visited_rooms):
     if "basement_bathroom" not in visited_rooms:
@@ -48,7 +52,11 @@ def basement_bathroom (health, visited_rooms):
 
 
     visited_rooms.append("basement_bathroom")
-    current_room = input("where do you want to go next(basement_bedroom or basement_vent):")
+    while True:
+        current_room = input("where do you want to go next(basement_bedroom or basement_vent):")
+        if current_room in ["basement_bedroom", "basement_vent"]:
+            break
+        print("not a vaild room, try again")
     return health, visited_rooms, current_room
 
 def basement_bedroom (inventory, visited_rooms):
@@ -77,18 +85,20 @@ def basement_bedroom (inventory, visited_rooms):
 
 
 def basement_vent(current_room):
-    print("choose to turn left, or right")
-    user_choice = input("what do you want to do:")
-    if user_choice == "left":
-        current_room = "kitchen_1"
-    elif user_choice == "right":
-        current_room = "garage_1"
-    return current_room
+    while True:
+        print("choose to turn left, or right")
+        user_choice = input("what do you want to do:")
+        if user_choice == "left":
+            return "kitchen_1"
+        elif user_choice == "right":
+            return "garage_1"
+        else:
+            print("not a vaild option, enter left or right")
 
 def kitchen_1 (inventory, health, shields, dmg, dog_ally, defeated_enemies, visited_rooms, combat_1):
     health, shields, defeated_enemies = combat_1("guard", 40, 10, health, shields, dmg, dog_ally, defeated_enemies, inventory, bonus_dmg)
     if health <= 0:
-        return inventory, health, "game_over"
+        return inventory, health, "game_over", shields
 
     
     if "kitchen_1" not in visited_rooms:
@@ -112,7 +122,7 @@ def kitchen_1 (inventory, health, shields, dmg, dog_ally, defeated_enemies, visi
     visited_rooms.append("kitchen_1")
     print("where do you want to go next(fridge_1, garage_1, or secondary_bathroom)")
     current_room = input("what do you want to do:")
-    return inventory, health, current_room
+    return inventory, health, current_room, shields
 
 
 def garage_1(inventory, visited_rooms):
@@ -333,7 +343,7 @@ while game_running:
     elif current_room == "basement_vent":
         current_room = basement_vent(current_room)
     elif current_room == "kitchen_1":
-        inventory, health, current_room = kitchen_1(inventory, health, shields, dmg, dog_ally, defeated_enemies, visited_rooms, combat_1)
+        inventory, health, current_room, shields = kitchen_1(inventory, health, shields, dmg, dog_ally, defeated_enemies, visited_rooms, combat_1)
     elif current_room == "garage_1":
         inventory, visited_rooms, current_room = garage_1(inventory, visited_rooms)
     elif current_room == "fridge_1":
@@ -359,7 +369,7 @@ while game_running:
 
     if current_room in ["escaped_ending" , "win_ending"]:
         if current_room == "win_ending":
-            print("you defeated the kidnapperand saved your friend. good job.")
+            print("you defeated the kidnapper and saved your friend. good job.")
         replay = input("do you want to play again(yes or no)?")
         if replay == "yes":
             reset_game()
